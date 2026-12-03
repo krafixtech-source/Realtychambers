@@ -58,7 +58,7 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
           </span>
         </div>
         <span style={{ fontSize: '11px', letterSpacing: '0.15em', fontWeight: 500, textTransform: 'uppercase' }}>
-          SINCE 1995
+          SINCE 2006
         </span>
       </div>
 

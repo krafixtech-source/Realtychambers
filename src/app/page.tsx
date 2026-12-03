@@ -623,7 +623,7 @@ export default function Home() {
           <div className="flex flex-col gap-12 pt-0 md:pt-16">
             <div className="flex flex-col gap-6 text-[#171717] font-light leading-relaxed text-lg max-w-[600px]">
               <p>
-                Founded under the visionary leadership of Mr. Ramlal Narwani, Realty Chamber has grown into one of Jaipur’s most respected real estate consultancies since 1995. We bridge buyers, sellers, investors, and premier developer groups with absolute integrity and market expertise.
+                Founded under the visionary leadership of Mr. Ramlal Narwani, Realty Chamber has grown into one of Jaipur’s most respected real estate consultancies since 2006. We bridge buyers, sellers, investors, and premier developer groups with absolute integrity and market expertise.
               </p>
               <p>
                 Whether you are seeking independent builder floors, luxury apartments, commercial showrooms, industrial land, or structured Joint Venture partnerships, we streamline every step from site evaluation to legal registration.

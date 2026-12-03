@@ -20,7 +20,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-gray-500 max-w-[250px] leading-relaxed">
-              Your trusted single-window real estate advisory in Jaipur & Rajasthan. Bringing integrity, title transparency, and market expertise since 1995.
+              Your trusted single-window real estate advisory in Jaipur & Rajasthan. Bringing integrity, title transparency, and market expertise since 2006.
             </p>
           </div>
 

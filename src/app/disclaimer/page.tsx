@@ -17,7 +17,7 @@ export default function Disclaimer() {
         <div className="divider my-4" />
 
         <p>
-          The information contained on this website is for general informational purposes only. While Realty Chamber (operating under the leadership of Mr. Ramlal Narwani since 1995) makes every effort to ensure the accuracy and completeness of the listings and data provided, we make no representations or warranties of any kind, express or implied, regarding their completeness, reliability, or availability.
+          The information contained on this website is for general informational purposes only. While Realty Chamber (operating under the leadership of Mr. Ramlal Narwani since 2006) makes every effort to ensure the accuracy and completeness of the listings and data provided, we make no representations or warranties of any kind, express or implied, regarding their completeness, reliability, or availability.
         </p>
         
         <p>
@@ -25,7 +25,7 @@ export default function Disclaimer() {
         </p>
 
         <p>
-          <strong>Affiliations:</strong> Mr. Ramlal Narwani is the founder of Realty Chamber (established 1995, Malviya Nagar, Jaipur) and is also associated with Bhawana Enterprises. These represent separate, independent business brands and legal entities, each operating with distinct contact details, portfolios, and terms of service.
+          <strong>Affiliations:</strong> Mr. Ramlal Narwani is the founder of Realty Chamber (established 2006, Malviya Nagar, Jaipur) and is also associated with Bhawana Enterprises. These represent separate, independent business brands and legal entities, each operating with distinct contact details, portfolios, and terms of service.
         </p>
 
         <p>

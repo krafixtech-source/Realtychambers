@@ -27,7 +27,7 @@ export default function SellProperty() {
         <div className="flex flex-col gap-6 text-[#171717] font-light leading-relaxed text-base">
           <h2 className="text-2xl font-medium font-sans">Strategic Asset Sales</h2>
           <p>
-            Realty Chamber has built a reputational foundation for selling properties in Jaipur with absolute title security since 1995. We represent sellers of high-end independent villas, builder floors, multi-family apartment projects, and commercial land assets.
+            Realty Chamber has built a reputational foundation for selling properties in Jaipur with absolute title security since 2006. We represent sellers of high-end independent villas, builder floors, multi-family apartment projects, and commercial land assets.
           </p>
           <p>
             Our founder, Mr. Ramlal Narwani, and our legal advisors conduct preliminary title audits to ensure your asset is fully ready for market transaction. We then showcase your property to vetted corporate buyers, private investors, and top-tier builder groups.

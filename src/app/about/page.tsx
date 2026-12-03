@@ -15,7 +15,7 @@ export default function About() {
             WE INTEGRATE<br />HERITAGE &<br />MODERNITY.
           </h1>
           <p className="body-large text-gray-500 font-light mt-6 leading-relaxed">
-            Realty Chamber was established in 1995 in Jaipur, Rajasthan, under the leadership of Mr. Ramlal Narwani. For over three decades, we have served as a leading single-window consultancy, facilitating landmark real estate developments, joint ventures, and premium asset acquisitions.
+            Realty Chamber was established in 2006 in Jaipur, Rajasthan, under the leadership of Mr. Ramlal Narwani. For over two decades, we have served as a leading single-window consultancy, facilitating landmark real estate developments, joint ventures, and premium asset acquisitions.
           </p>
         </div>
 
@@ -43,7 +43,7 @@ export default function About() {
           <div className="md:col-span-7 flex flex-col gap-8">
             <div className="flex flex-col gap-3">
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-gray-400">
-                LEADERSHIP & LEGACY SINCE 1995
+                LEADERSHIP & LEGACY SINCE 2006
               </span>
               <h2 className="text-3xl sm:text-4xl font-sans font-medium tracking-tight text-[#171717] leading-tight">
                 "Real estate advisory is built on trust, relationships, and enduring legacy."
@@ -52,16 +52,16 @@ export default function About() {
 
             <div className="flex flex-col gap-6 text-base sm:text-lg font-light leading-relaxed text-[#171717]">
               <p>
-                Founded in 1995 by Mr. Ramlal Narwani, Realty Chamber began with a vision to bring absolute transparency, single-window advisory, and structural discipline to Rajasthan’s real estate landscape.
+                Founded in 2006 by Mr. Ramlal Narwani, Realty Chamber began with a vision to bring absolute transparency, single-window advisory, and structural discipline to Rajasthan’s real estate landscape.
               </p>
               <p>
-                Over three decades, Mr. Narwani has personally guided high-net-worth investors, landmark developers, and institutions across Jaipur, structuring key joint ventures, commercial aggregations, and heritage acquisitions.
+                Over two decades, Mr. Narwani has personally guided high-net-worth investors, landmark developers, and institutions across Jaipur, structuring key joint ventures, commercial aggregations, and heritage acquisitions.
               </p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-black/10">
               <div className="flex flex-col gap-1">
-                <span className="text-3xl font-bold text-[#171717]">30+</span>
+                <span className="text-3xl font-bold text-[#171717]">20+</span>
                 <span className="text-xs text-gray-500 font-medium uppercase tracking-wider">Years of Leadership</span>
               </div>
               <div className="flex flex-col gap-1">
