@@ -88,7 +88,7 @@ export default function Contact() {
                   <div className="flex flex-col">
                     <span className="text-xs uppercase tracking-wider text-gray-400 font-medium">Telephone</span>
                     <a href="tel:+919829066382" className="text-sm font-semibold hover:underline">+91 98290 66382 (Primary)</a>
-                    <a href="tel:+919982011116" className="text-sm font-semibold hover:underline">+91 99820 11116</a>
+                    <a href="tel:+918347111111" className="text-sm font-semibold hover:underline">+91 83471 11111</a>
                   </div>
                 </div>
 
