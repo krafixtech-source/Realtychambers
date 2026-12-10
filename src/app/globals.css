@@ -415,5 +415,45 @@ html.lenis, html.lenis body {
   }
 }
 
+/* Festive Snowfall Animation for Newsletter Overlay */
+@keyframes newsletterSnowfall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.8);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, 24px), 50vh, 0);
+  }
+  90% {
+    opacity: var(--snow-opacity, 0.8);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-sway, 24px) * -0.5), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.newsletter-snowflake {
+  position: fixed;
+  top: -10vh;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.45) 65%, transparent 100%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-name: newsletterSnowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-snowflake {
+    animation: none;
+    display: none;
+  }
+}
+
 
 

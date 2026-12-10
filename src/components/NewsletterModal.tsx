@@ -1,8 +1,44 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type CSSProperties } from 'react'
 import Image from 'next/image'
 import { submitLeadToDatabaseAndW3Forms } from '@/lib/submitLead'
+
+const SNOWFLAKES = Array.from({ length: 52 }, (_, i) => {
+  const left = ((i * 37 + 13) % 100) + ((i * 7) % 10) * 0.1
+  const size = 3 + ((i * 11) % 6)
+  const duration = 6.5 + ((i * 13) % 8) * 0.9
+  const delay = -((i * 17) % 12) * 0.85
+  const sway = (i % 2 === 0 ? 1 : -1) * (14 + ((i * 9) % 28))
+  const opacity = 0.4 + ((i * 7) % 5) * 0.11
+  const blur = i % 5 === 0 ? 1.5 : i % 3 === 0 ? 0.6 : 0
+  return { id: i, left, size, duration, delay, sway, opacity, blur }
+})
+
+function SnowLayer({ flakes, zIndexClass }: { flakes: typeof SNOWFLAKES; zIndexClass: string }) {
+  return (
+    <div className={`fixed inset-0 ${zIndexClass} pointer-events-none overflow-hidden`} aria-hidden="true">
+      {flakes.map((flake) => (
+        <span
+          key={flake.id}
+          className="newsletter-snowflake"
+          style={
+            {
+              left: `${flake.left}%`,
+              width: `${flake.size}px`,
+              height: `${flake.size}px`,
+              animationDuration: `${flake.duration}s`,
+              animationDelay: `${flake.delay}s`,
+              filter: flake.blur ? `blur(${flake.blur}px)` : undefined,
+              '--snow-sway': `${flake.sway}px`,
+              '--snow-opacity': flake.opacity,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </div>
+  )
+}
 
 export default function NewsletterModal() {
   const [isOpen, setIsOpen] = useState(false)
@@ -65,11 +101,12 @@ export default function NewsletterModal() {
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md transition-opacity duration-300">
-      
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md transition-opacity duration-300 overflow-hidden">
+      <SnowLayer flakes={SNOWFLAKES.slice(0, 34)} zIndexClass="z-0" />
+
       {/* Responsive Modal Container (max-w-[900px]) with Cream Background */}
       <div 
-        className="relative w-full max-w-[900px] max-h-[90vh] overflow-y-auto bg-[#F3F1EB] text-[#171717] rounded-2xl sm:rounded-3xl shadow-2xl border border-black/10 flex flex-col md:flex-row transform transition-all duration-300 animate-in fade-in zoom-in-95"
+        className="relative z-10 w-full max-w-[900px] max-h-[90vh] overflow-y-auto bg-[#F3F1EB] text-[#171717] rounded-2xl sm:rounded-3xl shadow-2xl border border-black/10 flex flex-col md:flex-row transform transition-all duration-300 animate-in fade-in zoom-in-95"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cut / Close Button */}
@@ -94,15 +131,15 @@ export default function NewsletterModal() {
           </svg>
         </button>
 
-        {/* Top/Left Light-Colored Image Visual Banner - Visible & Responsive on Mobile */}
+        {/* Top/Left Light-Colored Image Visual Banner - Christmas Trees */}
         <div className="relative w-full md:w-5/12 h-44 sm:h-52 md:h-auto min-h-[180px] sm:min-h-[220px] md:min-h-[360px] overflow-hidden bg-[#E8E5DC]">
           <Image
-            src="/images/project_residence.png"
-            alt="Realty Chamber Rajasthan Advisory"
+            src="/images/newsletter_christmas_trees.jpg"
+            alt="Realty Chamber Luxury Residence with Christmas Trees"
             fill
             sizes="(max-width: 768px) 100vw, 45vw"
-            className="object-cover opacity-95 scale-105 hover:scale-100 transition-transform duration-700"
-            priority
+            className="object-cover object-center scale-105 hover:scale-100 transition-transform duration-700"
+            preload
           />
           {/* Soft Vignette Overlay keeping image light and vibrant */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent md:from-black/60 md:to-black/10" />
@@ -117,8 +154,21 @@ export default function NewsletterModal() {
           </div>
         </div>
 
-        {/* Bottom/Right Content & Form */}
-        <div className="relative w-full md:w-7/12 p-5 sm:p-8 md:p-10 flex flex-col justify-center bg-[#F3F1EB]">
+        {/* Bottom/Right Content & Form with Soft Christmas Trees Behind Form */}
+        <div className="relative w-full md:w-7/12 p-5 sm:p-8 md:p-10 flex flex-col justify-center bg-[#F3F1EB] overflow-hidden">
+          {/* Christmas Trees Background Layer Behind Form */}
+          <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <Image
+              src="/images/newsletter_christmas_trees.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 55vw"
+              className="object-cover object-[58%_55%] opacity-[0.22] scale-105"
+            />
+            <div className="absolute inset-0 bg-[#F3F1EB]/75 backdrop-blur-[1px]" />
+          </div>
+
+          <div className="relative z-10">
           {submitted ? (
             <div className="py-8 sm:py-12 text-center flex flex-col items-center justify-center gap-3 sm:gap-4 my-auto">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center justify-center text-xl sm:text-2xl font-bold">
@@ -185,8 +235,11 @@ export default function NewsletterModal() {
               </form>
             </>
           )}
+          </div>
         </div>
       </div>
+
+      <SnowLayer flakes={SNOWFLAKES.slice(34)} zIndexClass="z-20" />
     </div>
   )
 }
