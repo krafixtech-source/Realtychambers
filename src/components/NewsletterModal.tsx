@@ -104,17 +104,66 @@ export default function NewsletterModal() {
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md transition-opacity duration-300 overflow-hidden">
       <SnowLayer flakes={SNOWFLAKES.slice(0, 34)} zIndexClass="z-0" />
 
-      {/* Responsive Modal Container (max-w-[900px]) with Cream Background */}
-      <div 
-        className="relative z-10 w-full max-w-[900px] max-h-[90vh] overflow-y-auto bg-[#F3F1EB] text-[#171717] rounded-2xl sm:rounded-3xl shadow-2xl border border-black/10 flex flex-col md:flex-row transform transition-all duration-300 animate-in fade-in zoom-in-95"
+      {/* Outer Wrapper Allowing Corner Snow Caps to Overflow Cleanly */}
+      <div
+        className="relative z-10 w-full max-w-[900px] transform transition-all duration-300 animate-in fade-in zoom-in-95"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Cut / Close Button */}
-        <button
-          onClick={handleClose}
-          aria-label="Close modal"
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-black/20 md:bg-black/10 text-[#171717] hover:bg-black/30 border border-black/10 transition-all cursor-pointer group shadow-sm"
+        {/* Top-Left Corner Snow Mound */}
+        <svg
+          viewBox="0 0 180 42"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-[25px] sm:-top-[33px] left-2 sm:left-3 z-30 w-[135px] sm:w-[175px] h-auto drop-shadow-[0_4px_8px_rgba(15,23,42,0.2)]"
         >
+          {/* Main snow mound base (soft ice blue shadow) */}
+          <path
+            d="M4 34C13 33 23 25 36 16C48 8 56 4 66 5C76 6 87 17 99 24C108 29 114 31 112 36C110 40 86 39 56 39C26 39 1 38 4 34Z"
+            fill="#CFE2FF"
+          />
+          {/* Main snow mound bright highlight */}
+          <path
+            d="M7 33C15 31 25 24 37 16C48 8 56 5 65 6C74 7 84 16 96 23C104 28 109 30 108 33C102 35 80 35 54 35C30 35 12 35 7 33Z"
+            fill="#FFFFFF"
+          />
+          {/* Secondary small snow mound */}
+          <path
+            d="M121 33C126 27 137 24 148 26C157 28 161 33 157 37C153 40 132 40 123 38C119 37 119 35 121 33Z"
+            fill="#CFE2FF"
+          />
+          <path
+            d="M123 33C128 28 138 25 147 27C154 28 157 32 155 34C150 36 132 36 123 35C121 34 122 34 123 33Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+
+        {/* Top-Right Corner Snow Cap & Dripping Icicles */}
+        <svg
+          viewBox="0 0 230 58"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-[11px] sm:-top-[14px] -right-[4px] sm:-right-[6px] z-30 w-[165px] sm:w-[220px] h-auto drop-shadow-[0_4px_8px_rgba(15,23,42,0.18)]"
+        >
+          {/* Ice-blue shaded snow & icicle drips */}
+          <path
+            d="M8 14C14 8 28 7 42 10C56 13 68 8 84 8C100 8 112 12 126 9C142 5 158 3 176 7C193 11 209 16 218 24C224 30 226 37 221 39C217 40 214 33 208 29C201 25 194 28 189 27C183 26 177 22 170 25C163 28 160 34 155 34C150 34 149 27 142 27C135 27 132 39 126 39C120 39 119 28 112 28C104 28 100 48 94 48C88 48 86 30 78 30C70 30 67 45 61 45C55 45 53 28 45 28C37 28 34 40 28 40C22 40 20 26 13 24C7 22 4 18 8 14Z"
+            fill="#CFE2FF"
+          />
+          {/* Pure white top snow layer */}
+          <path
+            d="M10 14C16 9 29 8 43 11C57 14 69 9 85 9C100 9 112 13 126 10C142 6 158 4 175 8C191 12 206 16 215 23C219 26 220 30 217 31C212 31 205 23 195 22C184 21 174 18 164 21C154 24 148 21 138 22C127 23 118 21 107 23C97 25 89 22 79 23C68 24 60 21 49 22C38 23 30 20 21 20C14 20 7 17 10 14Z"
+            fill="#FFFFFF"
+          />
+        </svg>
+
+        {/* Responsive Modal Container (max-w-[900px]) with Cream Background */}
+        <div className="relative w-full max-h-[90vh] overflow-y-auto bg-[#F3F1EB] text-[#171717] rounded-2xl sm:rounded-3xl shadow-2xl border border-black/10 flex flex-col md:flex-row">
+          {/* Cut / Close Button */}
+          <button
+            onClick={handleClose}
+            aria-label="Close modal"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-40 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-black/20 md:bg-black/10 text-[#171717] hover:bg-black/30 border border-black/10 transition-all cursor-pointer group shadow-sm"
+          >
           <svg 
             width="18" 
             height="18" 
@@ -236,6 +285,7 @@ export default function NewsletterModal() {
             </>
           )}
           </div>
+        </div>
         </div>
       </div>
 
