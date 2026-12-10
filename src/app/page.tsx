@@ -409,45 +409,65 @@ export default function Home() {
       {/* 1. HERO Cinematic Opening */}
       <section className="hero-sec relative w-full h-screen overflow-hidden flex items-end pb-16 md:pb-24 px-6 md:px-12">
         {/* Parallax Background */}
-        <div className="absolute inset-0 w-full h-[115%] top-0 left-0 bg-[#0B0B0B]">
+        <div className="absolute inset-0 w-full h-full top-0 left-0 bg-[#171717]">
           <Image
-            src="/images/hero_architecture.png"
-            alt="Realty Chamber Rajasthan Architecture"
+            src="/images/hero_christmas_santa.jpg"
+            alt="Realty Chamber Luxury Rajasthan Villa with Santa and Christmas Tree"
             fill
-            className="hero-bg object-cover scale-[1.08] opacity-80"
-            priority
+            sizes="100vw"
+            className="hero-bg object-cover object-[70%_center] md:object-center scale-[1.03]"
+            preload
           />
-          {/* Subtle Grain & Overlay */}
-          <div className="absolute inset-0 bg-[#171717]/10" />
+          {/* Subtle top scrim for navbar contrast without darkening the sky */}
+          <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-black/35 via-black/15 to-transparent pointer-events-none" />
+          {/* Gentle bottom scrim for lawn legibility */}
+          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
         </div>
 
         {/* Kanzo Studio Style Content */}
         {/* Left-Middle Content */}
-        <div className="absolute top-1/2 -translate-y-[40%] left-6 md:left-12 z-10 flex flex-col items-start">
-          <h1 className="hero-reveal text-white leading-[1.05] tracking-tight font-light mb-8" style={{ fontSize: 'clamp(2.5rem, 6.5vw, 6.5rem)' }}>
-            Thoughtful Spaces<br />
-            for a <span className="font-serif italic font-light text-white">Refined Lifestyle</span>
-          </h1>
-          <a
-            href="https://wa.me/919829066382?text=Hello%20Realty%20Chamber,%20I'd%20like%20to%20book%20a%20call%20to%20discuss%20properties."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hero-reveal bg-white text-[#171717] font-bold px-8 py-3.5 rounded-full text-xs uppercase tracking-wider hover:bg-[#F3F1EB] hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center gap-2 shadow-xl border border-white/20 cursor-pointer"
+        <div className="absolute top-[46%] -translate-y-1/2 left-6 md:left-12 z-10 flex flex-col items-start max-w-[90vw] md:max-w-[680px]">
+          <span className="hero-reveal text-white text-xs sm:text-sm tracking-[0.25em] uppercase font-bold mb-3 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]">
+            This Christmas
+          </span>
+          <h1
+            className="hero-reveal text-[#C81E1E] leading-[1.03] tracking-tight font-semibold mb-4 drop-shadow-[0_2px_16px_rgba(255,255,255,0.4)]"
+            style={{ fontSize: 'clamp(2.35rem, 5.6vw, 5.5rem)' }}
           >
-            Book a call <span className="text-sm">→</span>
-          </a>
+            Come Home to<br />
+            <span className="font-serif italic font-semibold text-[#B91C1C]">Something Special</span>
+          </h1>
+          <p className="hero-reveal text-white/95 text-xs sm:text-sm tracking-[0.12em] uppercase font-medium mb-7 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
+            Explore homes · Find your fit · Make it yours
+          </p>
+          <div className="hero-reveal flex flex-wrap items-center gap-3 sm:gap-4">
+            <TransitionLink
+              href="/properties"
+              className="bg-[#C81E1E] text-white font-bold px-8 py-3.5 rounded-full text-xs uppercase tracking-wider hover:bg-[#A61717] hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center gap-2 shadow-xl border border-white/20 cursor-pointer"
+            >
+              Explore Homes <span className="text-sm">→</span>
+            </TransitionLink>
+            <a
+              href="https://wa.me/919829066382?text=Hello%20Realty%20Chamber,%20I'd%20like%20to%20explore%20homes%20and%20schedule%20a%20visit%20this%20Christmas."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/95 backdrop-blur-md text-[#B91C1C] font-bold px-7 py-3.5 rounded-full text-xs uppercase tracking-wider hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center gap-2 shadow-lg border border-[#C81E1E]/25 cursor-pointer"
+            >
+              Schedule a Visit <span className="text-sm">→</span>
+            </a>
+          </div>
         </div>
 
         {/* Bottom Left: Scroll Indicator */}
         <div className="absolute bottom-8 left-6 md:left-12 z-10">
-          <span className="text-white/60 text-[11px] tracking-[0.2em] uppercase font-light">
+          <span className="text-white/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)] text-[11px] tracking-[0.2em] uppercase font-light">
             ( Scroll )
           </span>
         </div>
 
         {/* Bottom Right: Floating Project Card */}
-        <div className="absolute bottom-8 right-6 md:right-12 z-20 hero-reveal hidden sm:block">
-          <div className="bg-white text-black p-3 rounded-2xl shadow-2xl w-[260px] flex flex-col gap-3">
+        <div className="absolute bottom-6 right-6 md:right-8 z-20 hero-reveal hidden lg:block">
+          <div className="bg-white text-black p-2.5 rounded-2xl shadow-2xl w-[235px] flex flex-col gap-2.5">
             <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl">
               <Image
                 src="/images/project_residence.png"
@@ -458,14 +478,14 @@ export default function Home() {
             </div>
             <div className="flex justify-between items-center px-1">
               <div className="flex flex-col">
-                <h4 className="text-sm font-semibold tracking-tight">Real Estate Advisory</h4>
-                <span className="text-[10px] text-neutral-400 font-medium">Residential • Commercial • Industrial • Agri</span>
+                <h4 className="text-xs font-semibold tracking-tight">Real Estate Advisory</h4>
+                <span className="text-[9px] text-neutral-400 font-medium">Residential • Commercial • Agri</span>
               </div>
               <TransitionLink
                 href="/properties"
-                className="bg-[#171717] text-[#F3F1EB] hover:bg-[#2A2D26] hover:text-white px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 transition-all shadow-sm cursor-pointer"
+                className="bg-[#C81E1E] text-white hover:bg-[#A61717] px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 transition-all shadow-sm cursor-pointer shrink-0"
               >
-                View Sectors <span className="text-xs">→</span>
+                View <span className="text-xs">→</span>
               </TransitionLink>
             </div>
           </div>
