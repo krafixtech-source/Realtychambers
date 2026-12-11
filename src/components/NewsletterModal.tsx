@@ -40,47 +40,89 @@ function SnowLayer({ flakes, zIndexClass }: { flakes: typeof SNOWFLAKES; zIndexC
   )
 }
 
+const NEWSLETTER_SUBMITTED_KEY = 'realty_chamber_newsletter_submitted'
+const INITIAL_POPUP_DELAY_MS = 3000
+const REPEAT_POPUP_DELAY_MS = 30000
+
+function hasSubmittedNewsletter(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage.getItem(NEWSLETTER_SUBMITTED_KEY) === 'true'
+  } catch {
+    return false
+  }
+}
+
+function markNewsletterSubmitted(): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(NEWSLETTER_SUBMITTED_KEY, 'true')
+  } catch {
+    // Ignore storage errors (e.g. restricted private browsing modes)
+  }
+}
+
 export default function NewsletterModal() {
   const [isOpen, setIsOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [mobile, setMobile] = useState('')
   const [submitted, setSubmitted] = useState(false)
-  const timerRef = useRef<NodeJS.Timeout | null>(null)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const hasSubmittedRef = useRef(false)
 
-  // Schedule next popup 20 seconds after closing or submitting
+  // Schedule next popup 30 seconds after closing without submitting
   const scheduleNextPopup = () => {
+    if (hasSubmittedRef.current || hasSubmittedNewsletter()) return
     if (timerRef.current) clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => {
+      if (hasSubmittedRef.current || hasSubmittedNewsletter()) return
       setIsOpen(true)
-    }, 20000) // 20 seconds delay
+    }, REPEAT_POPUP_DELAY_MS)
   }
 
   useEffect(() => {
+    if (hasSubmittedNewsletter()) {
+      hasSubmittedRef.current = true
+      return
+    }
+
     // Initial popup delay when user opens website
-    const initialTimer = setTimeout(() => {
+    timerRef.current = setTimeout(() => {
+      if (hasSubmittedRef.current || hasSubmittedNewsletter()) return
       setIsOpen(true)
-    }, 3000)
+    }, INITIAL_POPUP_DELAY_MS)
 
     return () => {
-      clearTimeout(initialTimer)
       if (timerRef.current) clearTimeout(timerRef.current)
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
     }
   }, [])
 
   const handleClose = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
     setIsOpen(false)
     setSubmitted(false)
-    scheduleNextPopup()
+    if (!hasSubmittedRef.current && !hasSubmittedNewsletter()) {
+      scheduleNextPopup()
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email || !mobile) return
+    const trimmedEmail = email.trim()
+    const trimmedMobile = mobile.trim()
+    if (!trimmedEmail || !trimmedMobile) return
+
+    // Persist submission immediately so refreshes or close clicks never re-open the modal
+    hasSubmittedRef.current = true
+    markNewsletterSubmitted()
+    if (timerRef.current) clearTimeout(timerRef.current)
 
     // Submit lead to Supabase & W3Forms
     submitLeadToDatabaseAndW3Forms({
-      email: email,
-      phone: mobile,
+      email: trimmedEmail,
+      phone: trimmedMobile,
       source: 'newsletter_modal',
       message: 'Subscribed to Rajasthan Real Estate Newsletter & Advisory',
     })
@@ -88,13 +130,13 @@ export default function NewsletterModal() {
     // Mark as submitted
     setSubmitted(true)
 
-    // Automatically close modal after showing thank you message and re-arm timer
-    setTimeout(() => {
+    // Automatically close modal after showing thank you message without re-arming timer
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    closeTimerRef.current = setTimeout(() => {
       setIsOpen(false)
       setSubmitted(false)
       setEmail('')
       setMobile('')
-      scheduleNextPopup()
     }, 2500)
   }
 
